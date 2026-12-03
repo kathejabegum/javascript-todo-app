@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple, responsive to-do list app with local storage.">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>TaskFlow — To-Do List</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TaskFlow home">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span>TaskFlow</span>
+      </a>
+      <span class="save-note"><span class="save-dot" aria-hidden="true"></span> Saved on this device</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+      <h1 id="page-title">Make today <span>count.</span></h1>
+      <p class="subtitle">A little progress each day adds up to big results.</p>
+    </section>
+
+    <section class="todo-card" aria-label="To-do list">
+      <form id="todo-form" class="add-form">
+        <label class="sr-only" for="todo-input">Add a new task</label>
+        <input id="todo-input" name="task" type="text" maxlength="120"
+          placeholder="What needs to get done?" autocomplete="off" required>
+        <button class="add-button" type="submit"><span aria-hidden="true">＋</span> Add task</button>
+      </form>
+
+      <div class="overview" aria-live="polite">
+        <div>
+          <p class="overview-label">YOUR PROGRESS</p>
+          <p class="progress-number"><span id="completed-count">0</span><span class="progress-divider"> / </span><span id="total-count">0</span> completed</p>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Task completion"
+          aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+          <span id="progress-fill"></span>
+        </div>
+      </div>
+
+      <div class="list-heading">
+        <h2>My tasks</h2>
+        <span id="task-count" class="task-count">0 tasks</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active</button>
+          <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+        <button id="clear-completed" class="text-button" type="button">Clear completed</button>
+      </div>
+
+      <ul id="todo-list" class="todo-list" aria-label="Tasks">
+        <li class="empty-state" id="empty-state">
+          <span class="empty-icon" aria-hidden="true">✦</span>
+          <strong>Nothing here just yet</strong>
+          <span>Add a task above and make your day productive.</span>
+        </li>
+      </ul>
+      <p id="status-message" class="sr-only" role="status" aria-live="polite"></p>
+    </section>
+
+    <footer class="footer">
+      <span>Small steps. Great things.</span>
+      <span>TaskFlow · Your tasks stay on this device</span>
+    </footer>
+  </main>
+
+  <dialog id="edit-dialog" class="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form" method="dialog">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">MAKE A CHANGE</p>
+          <h2 id="edit-title">Edit task</h2>
+        </div>
+        <button type="button" class="icon-button" id="close-dialog" aria-label="Close edit dialog">×</button>
+      </div>
+      <label for="edit-input">Task name</label>
+      <input id="edit-input" type="text" maxlength="120" required>
+      <div class="dialog-actions">
+        <button type="button" class="cancel-button" id="cancel-edit">Cancel</button>
+        <button type="submit" class="add-button">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
